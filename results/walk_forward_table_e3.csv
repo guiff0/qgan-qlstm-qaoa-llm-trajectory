@@ -1,0 +1,6 @@
+Window,Test rows,"Skill x 1e-5, inputs only (mean)","Skill x 1e-5, classical random features (mean)","Skill x 1e-5, quantum feature map (mean)","Skill x 1e-5, inputs only (median)","Skill x 1e-5, classical random features (median)","Skill x 1e-5, quantum feature map (median)",Seeds quantum beats inputs only (DM p < .05),Seeds quantum beats classical (DM p < .05)
+1,5104691 to 5124691,-2.50,-2.50,-2.50,-2.50,-2.50,-2.50,0 of 5,0 of 5
+2,5124691 to 5144691,-0.57,-0.57,-0.57,-0.57,-0.57,-0.57,0 of 5,0 of 5
+3,5144691 to 5164691,-0.10,-0.10,-0.10,-0.10,-0.10,-0.10,0 of 5,0 of 5
+4,5164691 to 5184691,-3.62,-3.84,-3.60,-3.62,-3.62,-3.62,0 of 5,0 of 5
+5,5184691 to 5204691,+25.30,+22.32,+18.79,+25.30,+22.21,+21.52,0 of 5,0 of 5

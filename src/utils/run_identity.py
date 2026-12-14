@@ -102,9 +102,17 @@ def unique_run_id(model_name: str, log_dir: str = "logs") -> str:
     """model slug + UTC timestamp, bumped one second at a time until no artifact with that id exists."""
     slug = model_slug(model_name)
     now = datetime.now(timezone.utc)
+    os.makedirs(log_dir, exist_ok=True)
     for k in range(600):
         rid = f"{slug}_{utc_stamp(now + timedelta(seconds=k))}"
         if not any(os.path.exists(os.path.join(log_dir, rid + ext)) for ext in (".log", ".json", ".trace.jsonl")):
+            # Claim the id atomically by creating its (empty) .log file: a second process of the same condition that
+            # reaches this point in the same second gets FileExistsError and moves on to the next second. The log
+            # handler later opens the file in append mode, so the empty file is simply continued.
+            try:
+                os.close(os.open(os.path.join(log_dir, rid + ".log"), os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+            except FileExistsError:
+                continue
             return rid
     raise RuntimeError(f"could not find a free run_id for {model_name} in {log_dir}")
 
